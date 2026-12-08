@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix: the author card under posts ignored the `allBy` label and was always in English.
+- Authors page (`authors.qmd`, created by the hook like `tags.qmd`): a card per author with photo, tagline and post count, most posts first. The sample navbar and footer link to it.
 - Fix: installs from GitHub failed to render, because Quarto puts the extension in `_extensions/statmania/blogkit/` while the config and docs pointed to `_extensions/blogkit/`. The starter site now runs the hooks through `scripts/pre-render.py` and `scripts/post-render.py`, which work with either folder, and the README paths for `quarto add` use the `statmania` folder.
 - Requires Quarto 1.9 or newer, matching the README.
 

@@ -22,6 +22,8 @@ website:
         text: Tags
       - href: categories.qmd
         text: Categories
+      - href: authors.qmd
+        text: Authors
     right:
       - about.qmd
 
@@ -32,6 +34,8 @@ website:
         href: tags.qmd
       - text: "Categories"
         href: categories.qmd
+      - text: "Authors"
+        href: authors.qmd
       - text: "About"
         href: about.qmd
     right:

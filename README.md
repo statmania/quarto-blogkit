@@ -16,7 +16,7 @@ Example site built with the template: [statmania.info/blog](https://www.statmani
 - Sidebar archive and tag cloud
 - Tags page and categories page with pagination, plus a tags row under each post
 - Related posts with thumbnails, ranked by shared tags and categories
-- Multiple authors: bios and photos in one `authors.yml`, an author page per person, author cards under posts
+- Multiple authors: bios and photos in one `authors.yml`, an author page per person, a page listing all authors, author cards under posts
 - Hint and Reveal buttons for exercise posts
 - Small-screen "On this page" menu
 - `publish.sh`: render, commit and push in one command
@@ -129,6 +129,16 @@ avery-kestrel:
     A couple of sentences.
   links:
     - {text: Website, href: "https://example.org"}
+```
+
+The hook also creates `authors.qmd` (if missing), a page listing everyone in `authors.yml` with their post counts. New pages are not in the file list of the render that creates them, so run `quarto render` once more, then add it to the navbar:
+
+```yaml
+website:
+  navbar:
+    left:
+      - href: authors.qmd
+        text: Authors
 ```
 
 Posts only need `author: "Name"`. Authors not listed in the file are shown without a link.
@@ -246,7 +256,7 @@ Quarto decides what counts as "dark" from the dark theme's background colour, so
 
 ## How it works
 
-1. Before every render, `build_site_data.py` reads each post's front matter and `authors.yml`. It writes `blogkit-data.js` and `blogkit.js` into the output folder, plus `authors/<slug>.qmd` and (if missing) `tags.qmd`.
+1. Before every render, `build_site_data.py` reads each post's front matter and `authors.yml`. It writes `blogkit-data.js` and `blogkit.js` into the output folder, plus `authors/<slug>.qmd` and (if missing) `tags.qmd`, `categories.qmd` and `authors.qmd`.
 2. `site-include.html` loads `blogkit.js` on every page.
 3. `blogkit.js` reads `blogkit-data.js` and builds the sidebar, tags, related posts, author cards, tags page and author pages in the browser.
 
