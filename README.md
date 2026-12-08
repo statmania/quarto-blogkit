@@ -58,6 +58,7 @@ project:
   type: website
   output-dir: docs                                   # or _site
   pre-render: _extensions/statmania/blogkit/build_site_data.py
+  post-render: _extensions/statmania/blogkit/repair_index.py   # keeps the homepage themed
   render:
     - "*.qmd"
     - "posts/*.qmd"

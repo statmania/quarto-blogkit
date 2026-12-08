@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
+
+First release, extracted from a working Quarto blog.
 
 - Code and output blocks have a tinted background and a blue-violet bar on the left, in both themes. Override with `--bk-code-bg`, `--bk-code-border` and `--bk-code-bar`.
 - Fix: the author card under posts ignored the `allBy` label and was always in English.
@@ -35,10 +37,6 @@
 - Small-screen "On this page" menu works when Quarto rewrites TOC links to absolute URLs.
 - Tag cloud in the sidebar is taller (18rem) before it scrolls.
 - Inline code and plain (language-less) output blocks are styled separately, in both themes.
-
-## 0.1.0
-
-First release, extracted from a working Quarto blog.
 
 - `blogkit-html` format: dark/light theme with navbar toggle, styles, code-reveal buttons.
 - Pre-render hook `build_site_data.py`: writes `blogkit-data.js`, copies `blogkit.js`, generates author pages and `tags.qmd`.
